@@ -1,8 +1,8 @@
 # NeuroLearn Quiz
 
-**[NeuroLearn Quiz сайтын ашу](https://nurbol4904-hue.github.io/neurolearn-quiz/)**
+**[NeuroLearn Quiz сайтын ашу](https://pedagogika-bio.github.io/)**
 
-Сайт осы репозиторийдің `main` тармағынан GitHub Pages арқылы жарияланады.
+Қазіргі сайт [pedagogika-bio/pedagogika-bio.github.io](https://github.com/pedagogika-bio/pedagogika-bio.github.io) репозиторийінің `main` тармағынан жарияланады.
 
 8–9-сыныпқа арналған интерактивті биология сайты. Қазақша және орысша жұмыс істейді.
 
