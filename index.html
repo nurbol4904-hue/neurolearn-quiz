@@ -138,40 +138,6 @@
  .ctitle h1{font-size:1.4rem}
  .ctitle p{margin-bottom:0}
 }
-</style><style>
-/* Course workspace */
-.student-workspace{display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh}
-.student-workspace.rail-compact{grid-template-columns:72px minmax(0,1fr)}
-.student-rail{position:sticky;top:0;display:flex;flex-direction:column;gap:22px;height:100dvh;min-height:0;overflow:auto;background:#101e42;color:#e4ecff;padding:16px 10px}
-.student-rail .cbrand{margin:0 4px;color:white;font-size:1.1rem;min-height:44px}
-.student-rail .cbrand span{height:32px;width:32px;margin-right:6px}
-.student-rail .cbrand svg{width:23px;height:23px}
-.student-rail .cbrand em{color:#b6bdff}
-.student-rail nav{display:grid;gap:5px}
-.student-rail .rail-link{display:flex;align-items:center;text-align:left;gap:10px;min-height:44px;padding:8px 12px;border-radius:10px;font-size:.9rem;color:#dbe5fa}
-.student-rail .rail-link:hover{transform:none;background:#2a3d63}
-.student-rail .rail-link[aria-current=page]{background:#4735ba;color:#fff;box-shadow:inset 3px 0 #a7b5ff;font-weight:650}
-.student-rail .rail-link i{margin-left:auto;color:#a5efd4;font-style:normal}
-.student-rail>button:last-child{margin-top:auto}
-.rail-compact .student-rail .cbrand{font-size:0;margin:auto auto 0}
-.rail-compact .student-rail .cbrand span{margin:0}
-.rail-compact .rail-link{justify-content:center;padding-inline:5px}
-.rail-compact .rail-link span,.rail-compact .rail-link i{display:none}
-.student-workArea{min-width:0}
-.student-workArea .cbar .cbrand,.student-workArea .cbar nav{display:none}
-.student-workArea .cbar>.cwrap{justify-content:flex-end;min-height:60px}
-.course-picker{display:none}
-.student-workArea .ctitle p:first-child{font-size:.9rem;font-weight:600;color:#4555a1}
-.student-workArea .ctitle h1{margin:5px 0}
-@media(max-width:760px){
-  .student-workspace,.student-workspace.rail-compact{display:block}
-  .student-rail{display:none}
-  .student-workArea .cbar .cbrand{display:flex}
-  .student-workArea .cbar>.cwrap{justify-content:space-between}
-  .course-picker{position:relative;display:flex;align-items:center;margin:0 0 20px}
-  .course-picker select{appearance:none;color:#3924bd;font-weight:650;padding-right:40px}
-  .course-picker svg{position:absolute;right:14px;pointer-events:none}
-}
 </style></head>
 <body><div id="app"><div class="loading"><h2>Загружаем NeuroLearn…</h2><div class="skeleton"></div><div class="skeleton"></div></div></div><div id="modal"></div><div id="toasts" role="status" aria-live="polite"></div>
 <script>
@@ -1857,7 +1823,7 @@ const paths=[
 ['Smart Repeat','Қайталау кестесі бойынша біліміңді бекіт.|Закрепи знания по расписанию повторений.','M3 11a9 9 0 1 1 1 6M3 4v7h6m3-4v5l4 2'],
 ['My Progress','Екі тестіңді салыстыр, нені қайталау керегін біл.|Сравни результаты двух тестов и найди темы для повторения.','M3 3v18h18M8 16v-4m5 4V8m5 8V4']
 ];
-const icons={menu:'M4 6h16M4 12h16M4 18h16',teacher:'M2 9l10-5 10 5-10 5zM6 11v6q6 5 12 0v-6M22 9v7',pupil:'M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21a8 7 0 0 1 16 0',play:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M10 8.5l5 3.5-5 3.5z',dna:'M4 2c0 10 16 10 16 20M20 2c0 10-16 10-16 20M5 5h14m-9 5h4m-5 5h6m-9 4h12',home:'M3 10l9-8 9 8v11h-6v-8H9v8H3z',ok:'M4 12l5 5L20 6',globe:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20',down:'M6 9l6 6 6-6',exit:'M10 4H4v16h6m-1-8h12m-5-5 5 5-5 5',up:'M6 15l6-6 6 6'};
+const icons={teacher:'M2 9l10-5 10 5-10 5zM6 11v6q6 5 12 0v-6M22 9v7',pupil:'M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21a8 7 0 0 1 16 0',play:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M10 8.5l5 3.5-5 3.5z',dna:'M4 2c0 10 16 10 16 20M20 2c0 10-16 10-16 20M5 5h14m-9 5h4m-5 5h6m-9 4h12',home:'M3 10l9-8 9 8v11h-6v-8H9v8H3z',ok:'M4 12l5 5L20 6',globe:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20',down:'M6 9l6 6 6-6',exit:'M10 4H4v16h6m-1-8h12m-5-5 5 5-5 5',up:'M6 15l6-6 6 6'};
 const icon=id=>`<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[id]||paths[id][2]}"/></svg>`;
 const b=(label,cmd,cls='',ic=null,attr='')=>`<button type="button" class="cb ${cls}" data-course="${cmd}" ${attr}>${ic===null?'':icon(ic)}${L(label)}</button>`;
 const terms=[
@@ -1907,25 +1873,8 @@ const symbol=i=>`<span class="csymbol c${i}">${icon(i)}</span>`;
 function path(personal=false){return `<section id="path" class="csection"><div class="crow"><h2>${L('Оқу жолы|Путь обучения')}</h2><span>${personal?done().filter(Boolean).length+' / 7 '+L('аяқталды|завершено'):L('7 қадам|7 шагов')}</span></div><div class="cpaths">${paths.map(([name,desc],i)=>`<button data-course="go:${i}" class="cstep ${personal&&i===next()?'cactive':''}">${symbol(i)}<span><strong>${name}</strong><span>${L(desc)}</span>${personal?`<small>${done()[i]?L('✓ Аяқталды|✓ Завершено'):i===next()?L('Жалғастыру|Продолжить'):L('Ашу|Открыть')}</small>`:''}</span></button>`).join('')}</div></section>`}
 function landing(){restore();return `<div class="clab" data-no-translate>${bar(true)}<main class="cwrap"><section class="chero"><div class="ceye">${icon('teacher')}${L('Биология · 8–9-сыныптар|Биология · 8–9 классы')}</div><h1>${L('Биологияны түсін.|Пойми биологию.')}<br><span>${L('Есте сақта.|Запомни надолго.')}</span></h1><p>${L('Жасушаны зертте, білгеніңді еске түсір және аралықпен қайталау арқылы біліміңді бекіт.|Исследуй клетку, вспоминай изученное и закрепляй знания с помощью интервальных повторений.')}</p><div class="cbuttons">${b('Оқуды бастау|Начать обучение','continue','primary')}${b('Демо нұсқаны көру|Смотреть демо','demo','glass','play')}</div></section>${path()}<section class="csection" id="about"><h2>${L('Жоба туралы|О проекте')}</h2><p>${L('NeuroLearn Quiz биологиялық ұғымдарды түсінуге, қолдануға және қайталау арқылы бекітуге көмектеседі.|NeuroLearn Quiz помогает понять биологические понятия, применять их и закреплять с помощью повторений.')}</p><div class="cgrid">${aboutItems.map(([a,d],i)=>`<article class="cpanel">${symbol([4,5,2,3][i])}<h3>${L(a)}</h3><p>${L(d)}</p></article>`).join('')}</div></section><footer>${L(storageNote)}</footer></main></div>`}
 function metrics(rows){return '<div class="cgrid">'+rows.map(([label,value])=>`<div class="cpanel"><p>${L(label)}</p><strong class="cnum">${value}</strong></div>`).join('')+'</div>'}
-function dashboard(){let last=p.tests.at(-1);return `<div class="crow"><h1>${L('Сәлем|Привет')}, ${esc(data().students?.[state.studentId]?.name||L('зерттеуші|исследователь'))}!</h1>${b('Сыныпқа қосылу|Войти в класс','class','border','teacher')}</div><section class="chero mini"><div class="ceye">${L('Биология · 8–9-сыныптар|Биология · 8–9 классы')}</div><h2>${L(topic)}</h2><p>${paths[next()][0]} · ${L(paths[next()][1])}</p>${b('Оқуды жалғастыру|Продолжить обучение','continue','primary')}</section>${metrics([['Сабақтар|Уроки',p.learned.length+' / 7'],['Жаттығулар|Упражнения',p.solved.length+' / 5'],['Бүгінгі қайталау|Повторить сегодня',new Set([...due(),...p.waiting]).size+' '+L('карточка|карт.')+' · '+dueReviews().length+' '+L('тест|тест.') ],['Соңғы тест|Последний тест',last?last.pc+'%':L(emptyData)]])}<div class="crow"><p>${suggestion()}</p>${dueReviews().length?b('Сынып тесттері|Тесты класса','reviews','border'):''}${b('Қайталау|Повторить','go:5','soft',5)}</div>${metrics([['Аяқталған оқу бөлімдері|Завершено разделов',done().filter(Boolean).length+' / 7']])}`}
-const sectionNames=['Диагностика|Диагностика','Сабақтар|Уроки','Жасуша сызбасы|Схема клетки','Жаттығулар|Практика','Карточкалар|Карточки','Қайталау|Повторение','Үлгерім|Прогресс'];
-let railCompact=localStorage.getItem('nq-rail-compact')==='1';
-function railButton(label,command,iconId,active,complete=false){
-  const name=L(label);
-  return `<button type="button" class="rail-link" data-course="${command}" title="${name}" aria-label="${name}${complete?', '+L('аяқталды|завершено'):''}" ${active?'aria-current="page"':''}>${icon(iconId)}<span>${name}</span>${complete?'<i aria-hidden="true">✓</i>':''}</button>`;
-}
-function studentRail(active, completed){
-  const toggle=L(railCompact?'Мәзірді кеңейту|Развернуть меню':'Мәзірді жинау|Свернуть меню');
-  return `<aside class="student-rail">${brand()}<nav aria-label="${L('Оқу бөлімдері|Разделы обучения')}">${railButton('Басты бет|Главная','dash','home',active<0)}${sectionNames.map((label,i)=>railButton(label,'go:'+i,i,active===i,completed[i])).join('')}${railButton('Сыныпқа қосылу|Войти в класс','class','teacher',false)}</nav>${railButton(toggle,'rail','menu',false)}</aside>`;
-}
-function studentPage(){
-  restore();
-  const i=p.page, completed=done();
-  const mobileNav=`<div class="course-picker"><select aria-label="${L('Оқу бөлімдері|Разделы обучения')}" name="course-section"><option value="-1" ${i<0?'selected':''}>${L('Басты бет|Главная')}</option>${sectionNames.map((label,j)=>`<option value="${j}" ${j===i?'selected':''}>${L(label)}${completed[j]?' ✓':''}</option>`).join('')}</select>${icon('down')}</div>`;
-  const panels=[diagnosis,lesson,visual,practice,()=>cards(false),()=>cards(true),progress];
-  const content=i<0?dashboard():`<div class="ctitle"><div><p>${L(topic)}</p><h1>${L(sectionNames[i])}</h1><p>${L(paths[i][1])}</p></div></div>${panels[i]()}`;
-  return `<div class="clab student-workspace ${railCompact?'rail-compact':''}" data-no-translate>${studentRail(i,completed)}<div class="student-workArea">${bar(false)}<main class="cwrap cinner">${mobileNav}${content}<footer>${L(storageNote)}</footer></main></div></div>`;
-}
+function dashboard(){let last=p.tests.at(-1);return `<div class="crow"><h1>${L('Сәлем|Привет')}, ${esc(data().students?.[state.studentId]?.name||L('зерттеуші|исследователь'))}!</h1>${b('Сыныпқа қосылу|Войти в класс','class','border','teacher')}</div><section class="chero mini"><div class="ceye">${L('Биология · 8–9-сыныптар|Биология · 8–9 классы')}</div><h2>${L(topic)}</h2><p>${paths[next()][0]} · ${L(paths[next()][1])}</p>${b('Оқуды жалғастыру|Продолжить обучение','continue','primary')}</section>${metrics([['Сабақтар|Уроки',p.learned.length+' / 7'],['Жаттығулар|Упражнения',p.solved.length+' / 5'],['Бүгінгі қайталау|Повторить сегодня',new Set([...due(),...p.waiting]).size+' '+L('карточка|карт.')+' · '+dueReviews().length+' '+L('тест|тест.') ],['Соңғы тест|Последний тест',last?last.pc+'%':L(emptyData)]])}<div class="crow"><p>${suggestion()}</p>${dueReviews().length?b('Сынып тесттері|Тесты класса','reviews','border'):''}${b('Қайталау|Повторить','go:5','soft',5)}</div>${path(true)}`}
+function studentPage(){restore();const i=p.page;return `<div class="clab" data-no-translate>${bar(false)}<main class="cwrap cinner">${i<0?dashboard():`<div class="crow"><span>${L(topic)}</span>${b('Оқу жолы|Путь обучения','dash','soft','home')}</div><div class="cmenu"><select aria-label="${L('Оқу жолы|Путь обучения')}" name="course-section">${paths.map(([name],j)=>`<option value="${j}" ${j===i?'selected':''}>${j+1} / 7 · ${name} ${done()[j]?'✓':''}</option>`).join('')}</select>${icon('down')}</div><nav class="ctabs">${paths.map(([name],j)=>b((done()[j]?'✓ ':'')+name,'go:'+j,i===j?'active':'',null,i===j?'aria-current="step"':'')).join('')}</nav><div class="ctitle">${symbol(i)}<div><h1>${paths[i][0]}</h1><p>${L(paths[i][1])}</p></div></div>${[diagnosis,lesson,visual,practice,()=>cards(false),()=>cards(true),progress][i]()}` }<footer>${L(storageNote)}</footer></main></div>`}
 const forward=(i,label)=>b(label||paths[i][0],'go:'+i,'primary');
 function choices(items,cmd,selected,correct,lock=false){return '<div class="cchoices">'+items.map(i=>b(names(i),cmd+':'+i,selected!=null&&i===correct?'right':selected===i?'wrong':'',null,lock&&selected!=null?'disabled':'')).join('')+'</div>'}
 function feedback(ok,explain){return `<div role="status" class="cfeed ${ok?'':'revise'}"><strong>${L(ok?'✓ Дұрыс!|✓ Верно!':'Қайталап көрейік|Разберём ответ')}</strong> ${explain}</div>`}
@@ -2010,7 +1959,6 @@ case 'home':actions.logout();window.scrollTo(0,0);return;
 case 'reviews':navigate('repetitions');return;
 case 'class':actions['student-entry']();return;
 case 'oldprogress':navigate('progress');return;
-case 'rail':railCompact=!railCompact;localStorage.setItem('nq-rail-compact',railCompact?'1':'0');move=false;break;
 case 'dash':open(-1);break;
 case 'go':open(i);break;
 case 'demo':open(2);break;
